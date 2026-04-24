@@ -68,14 +68,14 @@ function UploadPage() {
       const formData = new FormData()
       formData.append('document', file)
       const uploadResponse = await axios.post(
-        'http://localhost:5000/api/upload',
+        '/api/upload',
         formData,
         { headers: { 'Content-Type': 'multipart/form-data' } }
       )
 
       setStage('🤖 AI is analysing your document...')
       const analyseResponse = await axios.post(
-        'http://localhost:5000/api/analyse',
+        '/api/analyse',
         {
           text: uploadResponse.data.fullText,
           fileName: file.name
@@ -103,7 +103,7 @@ function UploadPage() {
     setChatLoading(true)
 
     try {
-      const response = await axios.post('http://localhost:5000/api/chat', {
+      const response = await axios.post('/api/chat', {
         question,
         documentText: fullText,
         fileName: file.name
